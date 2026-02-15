@@ -5,7 +5,7 @@ import { useKanbanBoard } from "@/hooks/useKanbanBoard";
 import { KanbanColumnView } from "./KanbanColumnView";
 
 export function KanbanBoard() {
-  const { columns, addCard, updateCard, deleteCard, addColumn, renameColumn, deleteColumn, moveCard } =
+  const { columns, loading, addCard, updateCard, deleteCard, addColumn, renameColumn, deleteColumn, moveCard } =
   useKanbanBoard();
   const [addingList, setAddingList] = useState(false);
   const [listName, setListName] = useState("");
@@ -25,6 +25,10 @@ export function KanbanBoard() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[hsl(var(--gradient-from))] to-[hsl(var(--gradient-to))]">
+      {loading ? (
+        <div className="flex items-center justify-center min-h-screen text-muted-foreground">Loading board…</div>
+      ) : (
+        <>
       {/* Header */}
       <header className="px-8 py-6">
         <h1 className="font-bold text-foreground tracking-tight text-5xl">My Board</h1>
@@ -85,6 +89,8 @@ export function KanbanBoard() {
           }
         </div>
       </DragDropContext>
-    </div>);
-
+      </>
+      )}
+    </div>
+  );
 }

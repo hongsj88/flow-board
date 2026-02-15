@@ -13,7 +13,15 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        bubble: ["Fredoka", "Comic Neue", "ui-rounded", "sans-serif"],
+        kawaii: ["Nunito", "ui-sans-serif", "system-ui", "sans-serif"],
+      },
       colors: {
+        "kawaii-bg": "#FFD1DC",
+        "kawaii-text": "#9370DB",
+        "kawaii-cyan": "#00FFFF",
+        "kawaii-hotpink": "#FF69B4",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

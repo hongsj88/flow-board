@@ -2,54 +2,63 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* ============================================
+   Super Kawaii · Harajuku · Pop · Dreamy Cute
+   Design System
+   - Background: #FFD1DC (Pale Pink)
+   - Text: #9370DB (Medium Purple)
+   - Accent: #00FFFF (Cyan), #FF69B4 (Hot Pink)
+   - Motif: Stars, Heart, Rainbow, Unicorn
+   - Style: Decora, vinyl sticker gloss, bubble letters
+   ============================================ */
 
 @layer base {
   :root {
-    --background: 260 60% 12%;
-    --foreground: 220 20% 95%;
+    /* 메인 팔레트 */
+    --kawaii-bg: 350 100% 91%;           /* #FFD1DC Pale Pink */
+    --kawaii-text: 270 59% 65%;          /* #9370DB Medium Purple */
+    --kawaii-cyan: 180 100% 50%;         /* #00FFFF Cyan */
+    --kawaii-hotpink: 330 100% 71%;      /* #FF69B4 Hot Pink */
 
-    --card: 260 40% 16%;
-    --card-foreground: 220 20% 95%;
+    /* shadcn 호환 변수 (카와이 톤으로 매핑) */
+    --background: var(--kawaii-bg);
+    --foreground: var(--kawaii-text);
 
-    --popover: 260 40% 18%;
-    --popover-foreground: 220 20% 95%;
+    --card: 350 100% 96%;
+    --card-foreground: var(--kawaii-text);
 
-    --primary: 270 60% 60%;
+    --popover: 350 100% 97%;
+    --popover-foreground: var(--kawaii-text);
+
+    --primary: var(--kawaii-hotpink);
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 260 30% 22%;
-    --secondary-foreground: 220 20% 90%;
+    --secondary: 330 80% 92%;
+    --secondary-foreground: var(--kawaii-text);
 
-    --muted: 260 25% 20%;
-    --muted-foreground: 220 15% 60%;
+    --muted: 350 60% 88%;
+    --muted-foreground: 270 40% 55%;
 
-    --accent: 270 50% 50%;
-    --accent-foreground: 0 0% 100%;
+    --accent: var(--kawaii-cyan);
+    --accent-foreground: 270 60% 30%;
 
     --destructive: 0 70% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 260 25% 25%;
-    --input: 260 25% 25%;
-    --ring: 270 60% 60%;
+    --border: 330 70% 75%;
+    --input: 330 50% 85%;
+    --ring: var(--kawaii-cyan);
 
-    --radius: 0.75rem;
+    --radius: 1rem;
 
-    --sidebar-background: 260 50% 10%;
-    --sidebar-foreground: 220 20% 90%;
-    --sidebar-primary: 270 60% 60%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 260 30% 20%;
-    --sidebar-accent-foreground: 220 20% 90%;
-    --sidebar-border: 260 25% 22%;
-    --sidebar-ring: 270 60% 60%;
+    /* 컬럼: 스티커 패널 느낌 */
+    --column-bg: 0 0% 100%;
+    --column-border: 270 59% 65%;
+    --column-shadow: 330 100% 71%;
 
-    --column-bg: 260 35% 15%;
-    --gradient-from: 270 65% 25%;
-    --gradient-to: 230 65% 20%;
+    /* 그라데이션 (무지개/드리미) */
+    --gradient-from: 330 100% 71%;
+    --gradient-to: 180 100% 50%;
   }
 }
 
@@ -59,6 +68,103 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-family: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  /* 제목: 둥근 버블 레터 / 손글씨 느낌 */
+  h1, h2, h3, .font-bubble {
+    font-family: "Fredoka", "Comic Neue", ui-rounded, sans-serif;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* 스티커 빈얼 글로시 효과 */
+@layer components {
+  .sticker-gloss {
+    position: relative;
+    box-shadow:
+      0 2px 8px rgba(147, 112, 219, 0.15),
+      0 0 0 2px rgba(255, 255, 255, 0.6) inset,
+      0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  }
+
+  /* 컬러풀 테두리 (버블/데코라) - 무지개 느낌 */
+  .bubble-border {
+    border: 3px solid hsl(var(--kawaii-text));
+    border-radius: var(--radius);
+    box-shadow:
+      3px 3px 0 hsl(var(--kawaii-cyan) / 0.5),
+      -2px -2px 0 hsl(var(--kawaii-hotpink) / 0.5),
+      0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  }
+
+  .bubble-border-solid {
+    border: 3px solid hsl(var(--kawaii-text));
+    border-radius: var(--radius);
+    box-shadow:
+      2px 2px 0 hsl(var(--kawaii-cyan) / 0.4),
+      -1px -1px 0 hsl(var(--kawaii-hotpink) / 0.4);
+  }
+
+  /* 헤더용 텍스트 스타일: 버블 레터 + 컬러풀 아웃라인 */
+  .text-bubble {
+    font-family: "Fredoka", sans-serif;
+    color: hsl(var(--kawaii-text));
+    text-shadow:
+      2px 2px 0 hsl(var(--kawaii-cyan) / 0.5),
+      -1px -1px 0 hsl(var(--kawaii-hotpink) / 0.5),
+      0 0 12px rgba(255, 105, 180, 0.3);
+  }
+}
+
+/* 배경 장식: 별·하트 패턴 (선택) */
+.bg-kawaii-pattern {
+  background-color: hsl(var(--kawaii-bg));
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255, 105, 180, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(0, 255, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(147, 112, 219, 0.06) 0%, transparent 60%);
+}
+
+/* ============================================
+   반응형 · 모바일
+   - Safe area (노치/홈 인디케이터 대응)
+   - 터치 스크롤
+   - 최소 터치 타겟 44px 권장
+   ============================================ */
+@layer utilities {
+  /* iOS/Android safe area padding */
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0);
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  .safe-left {
+    padding-left: env(safe-area-inset-left, 0);
+  }
+  .safe-right {
+    padding-right: env(safe-area-inset-right, 0);
+  }
+  .safe-x {
+    padding-left: max(1rem, env(safe-area-inset-left, 0));
+    padding-right: max(1rem, env(safe-area-inset-right, 0));
+  }
+  .safe-y {
+    padding-top: max(0.5rem, env(safe-area-inset-top, 0));
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0));
+  }
+
+  /* 가로 스크롤 시 iOS에서 부드럽게 */
+  .scroll-touch {
+    -webkit-overflow-scrolling: touch;
+    overflow-x: auto;
+  }
+
+  /* 터치 디바이스에서 버튼 최소 크기 (접근성) */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
   }
 }
